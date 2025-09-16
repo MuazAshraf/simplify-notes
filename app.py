@@ -396,12 +396,23 @@ def handle_join_job(data):
         join_room(job_id)
         logger.info(f'Client joined job room: {job_id}')
 
-if __name__ == '__main__':
+def main():
+    """Main function to run the Flask API server"""
     port = int(os.environ.get('PORT', 5000))
     debug = os.environ.get('FLASK_ENV') == 'development'
+
+    print("🚀 PDF Simplification Workflow")
+    print("===============================")
+    print(f"🌐 Server: http://localhost:{port}")
+    print(f"📊 API Health: http://localhost:{port}/api/health")
+    print(f"🔧 Mode: {'Development' if debug else 'Production'}")
+    print("===============================")
 
     logger.info(f"Starting Flask API server on port {port}")
     logger.info(f"Upload folder: {app.config['UPLOAD_FOLDER']}")
     logger.info(f"Output directory: {OUTPUT_DIR}")
 
     socketio.run(app, host='0.0.0.0', port=port, debug=debug)
+
+if __name__ == '__main__':
+    main()
